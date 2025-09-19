@@ -1,0 +1,15 @@
+# ignore cursor coding docs
+
+/.cursor/
+
+tasklist.md
+
+# ignore all CSV datasets (large and potentially sensitive)
+*.csv
+*.CSV
+
+# ignore raw data folder
+P2P_PPDAI_DATA/
+
+# allow tracked example if needed (uncomment to whitelist specific files)
+# !engineered_df_clean.sample.csv

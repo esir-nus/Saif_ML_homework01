@@ -1,0 +1,23 @@
+摘要报告 (Summary Report)
+生成于 (Generated on): 2025-09-18_19-00-41
+
+P2P 借贷分析摘要 (P2P Lending Analysis Summary)
+
+主要发现 (Key Findings)
+- 总体逾期率 (Overall Overdue Rate): 0.5128
+- 与标签相关性最高的特征（前五） (Top Correlations with Label - Top 5):
+         特征 (Feature)  与标签相关性 (Correlation w/ Label)
+                 还款状态                       1.000000
+        payment_ratio                       0.878254
+total_overdue_periods                       0.556585
+       paid_principal                       0.155718
+                 应还利息                       0.109401
+
+经验教训 (Lessons Learned)
+- 使用类权重等方式处理数据不平衡。 (Handled class imbalance via class weights)
+- 特征工程（如逾期比率）对提升预测有效。 (Feature engineering like overdue ratios helps)
+- 与常见基准相比（ROC-AUC 0.7-0.8），本项目具有改进空间。 (Compared to typical benchmarks)
+
+潜在改进 (Potential Improvements)
+- 进一步的超参数调优与模型对比。 (More hyperparameter tuning and model comparison)
+- 更严格地避免特征泄露并完善特征选择。 (Stronger leakage prevention and feature selection)
