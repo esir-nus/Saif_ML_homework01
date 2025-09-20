@@ -7,6 +7,9 @@ tasklist.md
 # ignore all CSV datasets (large and potentially sensitive)
 *.csv
 *.CSV
+# ignore trained models
+/models/
+
 
 # ignore raw data folder
 P2P_PPDAI_DATA/

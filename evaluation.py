@@ -24,8 +24,8 @@ import os
 import re
 from typing import List, Tuple
 
-# Load engineered data (prefer clean version if present)
-data_path = 'engineered_df_clean.csv' if os.path.exists('engineered_df_clean.csv') else 'engineered_df.csv'
+# Load clean dataset
+data_path = 'train.csv'
 df = pd.read_csv(data_path, encoding='utf-8')
 
 # Sample for memory efficiency on large data
@@ -33,29 +33,8 @@ if len(df) > 100000:
     df = df.sample(100000, random_state=42)
     print("已采样 100k 行以优化内存")
 
-# Decide label column first
-label_col = 'Label' if 'Label' in df.columns else ('还款状态' if '还款状态' in df.columns else None)
-if label_col is None:
-    # Try to merge label from engineered_df.csv by ListingId
-    if 'ListingId' in df.columns and os.path.exists('engineered_df.csv'):
-        try:
-            df_lab = pd.read_csv('engineered_df.csv', encoding='utf-8', usecols=['ListingId', 'Label'])
-            label_col = 'Label'
-        except Exception:
-            try:
-                df_lab = pd.read_csv('engineered_df.csv', encoding='utf-8', usecols=['ListingId', '还款状态'])
-                label_col = '还款状态'
-            except Exception:
-                df_lab = None
-        if df_lab is not None:
-            before = df.shape[0]
-            df = df.merge(df_lab, on='ListingId', how='inner')
-            after = df.shape[0]
-            print(f"已从 engineered_df.csv 合并标签列 '{label_col}'，样本数: {before} -> {after}")
-        else:
-            raise KeyError("未找到标签列：应包含 'Label' 或 '还款状态'")
-    else:
-        raise KeyError("未找到标签列：应包含 'Label' 或 '还款状态'")
+# Use clean dataset label column
+label_col = 'is_default'
 
 # Normalize/binarize label
 df[label_col] = df[label_col].apply(lambda x: 1 if x > 0 else 0)
